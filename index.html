@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AimTrainer — click fast, stay sharp</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>" />
+</head>
+<body>
+  <header>
+    <div class="brand">🎯 <strong>AimTrainer</strong></div>
+    <div class="modes">
+      <button data-mode="flick" class="mode active">Flick</button>
+      <button data-mode="track" class="mode">Track</button>
+      <button data-mode="grid" class="mode">Grid</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="stats">
+      <div class="stat"><span class="val" id="stat-score">0</span><span class="lbl">score</span></div>
+      <div class="stat"><span class="val" id="stat-acc">—</span><span class="lbl">accuracy</span></div>
+      <div class="stat"><span class="val" id="stat-time">30</span><span class="lbl">time</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="arena"></div>
+    <div id="overlay" class="overlay">
+      <h1>Ready?</h1>
+      <p>Click targets as fast as you can. 30-second rounds.</p>
+      <button id="start" class="btn primary">Start</button>
+      <div class="high">Best: <span id="high">—</span></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

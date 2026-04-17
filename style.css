@@ -1,0 +1,49 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0b;--bg2:#111114;--bg3:#18181c;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.16);
+  --text:#f4f4f5;--dim:#a1a1aa;--dimmer:#52525b;
+  --accent:#ef4444;--accent2:#f87171;
+  --green:#10b981;
+}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Inter',sans-serif;min-height:100vh;overflow:hidden;user-select:none;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(239,68,68,.08),transparent),var(--bg)}
+
+header{display:flex;align-items:center;gap:24px;padding:16px 24px;border-bottom:1px solid var(--border);background:rgba(10,10,11,.6);backdrop-filter:blur(12px);position:relative;z-index:10}
+.brand{font-size:16px;letter-spacing:-.01em}
+.brand strong{color:var(--text)}
+.modes{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:10px;border:1px solid var(--border)}
+.mode{background:transparent;border:0;color:var(--dim);padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
+.mode:hover{color:var(--text)}
+.mode.active{background:var(--bg3);color:var(--text);box-shadow:0 0 0 1px var(--border2)}
+.spacer{flex:1}
+.stats{display:flex;gap:20px}
+.stat{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.stat .val{font-family:'SF Mono',ui-monospace,monospace;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:10px;color:var(--dimmer);text-transform:uppercase;letter-spacing:.1em}
+
+main{position:relative;height:calc(100vh - 65px)}
+#arena{position:absolute;inset:0;overflow:hidden;cursor:crosshair}
+
+.target{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent2),var(--accent) 60%,#991b1b);box-shadow:0 0 24px rgba(239,68,68,.4),inset 0 0 0 2px rgba(255,255,255,.25);cursor:pointer;transition:transform .08s;will-change:transform;animation:pop .2s ease}
+.target:hover{transform:scale(1.05)}
+.target.hit{animation:hit .25s ease forwards;pointer-events:none}
+.target .core{position:absolute;inset:30%;border-radius:50%;background:rgba(255,255,255,.3)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hit{to{transform:scale(1.8);opacity:0}}
+
+.hit-marker{position:absolute;pointer-events:none;font-family:'SF Mono',monospace;font-size:13px;font-weight:700;color:var(--green);animation:floatUp .7s ease-out forwards}
+.hit-marker.miss{color:var(--accent)}
+@keyframes floatUp{to{transform:translateY(-40px);opacity:0}}
+
+.overlay{position:absolute;inset:0;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;animation:fade .3s}
+.overlay.hidden{display:none}
+.overlay h1{font-size:48px;font-weight:800;letter-spacing:-.03em}
+.overlay p{color:var(--dim);font-size:14px}
+.btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{border-color:var(--border2);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(180deg,var(--accent),#dc2626);border-color:transparent;box-shadow:0 4px 16px rgba(239,68,68,.3)}
+.btn.primary:hover{background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.high{font-family:'SF Mono',monospace;font-size:13px;color:var(--dim);margin-top:8px}
+.high span{color:var(--text);font-weight:700}
+@keyframes fade{from{opacity:0}to{opacity:1}}
